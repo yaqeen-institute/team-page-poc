@@ -173,8 +173,8 @@ $('letters').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('q2').addEventListener('input',e=>{Q=e.target.value;draw()});
 draw();
 
-const rv=$('rv');const setRv=on=>{document.body.classList.toggle('review',on);try{localStorage.setItem('rv',on?'1':'0')}catch(e){}};
-try{rv.checked=localStorage.getItem('rv')==='1'}catch(e){}setRv(rv.checked);rv.addEventListener('change',()=>setRv(rv.checked));
+const rv=$('rv');if(rv){const setRv=on=>{document.body.classList.toggle('review',on);try{localStorage.setItem('rv',on?'1':'0')}catch(e){}};
+try{rv.checked=localStorage.getItem('rv')==='1'}catch(e){}setRv(rv.checked);rv.addEventListener('change',()=>setRv(rv.checked))}
 
 const route=()=>{const a=location.hash==='#authors';$('p-team').hidden=a;$('p-authors').hidden=!a;
   $('t-team').toggleAttribute('aria-current',!a);$('t-authors').toggleAttribute('aria-current',a);
