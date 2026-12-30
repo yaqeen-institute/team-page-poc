@@ -48,6 +48,7 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0 30px}
 .rc{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:8px 8px;height:100%;background:#fff}
 a.rc:hover{border-color:#c7d2fe;background:#fbfcff}
 .av{flex:0 0 28px;width:28px;height:28px;border-radius:3px;object-fit:cover;background:#dbe7f5;display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--blue);margin-top:2px}
+.tbc{color:#dc2626;font-weight:700}
 .wk{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:2px}
 .flag{display:none;margin-top:6px;font-size:11.5px;line-height:1.35;background:var(--note);color:var(--noteink);border-radius:4px;padding:4px 7px}
 .review .flag{display:block}
@@ -149,7 +150,7 @@ const $=id=>document.getElementById(id);
 $('board').innerHTML=D.board.map(b=>`<a class="bcard${b.note?' f':''}" href="${prof(b.slug)}">${b.photo?`<img src="${b.photo}" alt="">`:'<span class="bph"></span>'}<div class="t"><div class="nm">${esc(b.name)}</div><div class="ln">${esc(b.line)}</div>${b.note?`<div class="flag">${esc(b.note)}</div>`:''}</div></a>`).join('');
 
 const rc=p=>{const av=p.photo?`<img class="av" src="${p.photo}" alt="">`:`<span class="av" aria-hidden="true">${esc(ini(p.name))}</span>`;
-  const inner=`${av}<div><div class="nm">${esc(p.name)}</div><div class="ln">${esc(p.line)}</div>${p.works?`<div class="wk">${esc(p.works)}</div>`:''}${p.note?`<div class="flag">${esc(p.note)}</div>`:''}</div>`;
+  const inner=`${av}<div><div class="nm">${esc(p.name).replace('(TBC)','<span class="tbc">(TBC)</span>')}</div><div class="ln">${esc(p.line)}</div>${p.works?`<div class="wk">${esc(p.works)}</div>`:''}${p.note?`<div class="flag">${esc(p.note)}</div>`:''}</div>`;
   return `<li data-k="${esc((p.name+' '+p.line).toLowerCase())}">${p.slug?`<a class="rc${p.note?' f':''}" href="${prof(p.slug)}">${inner}</a>`:`<div class="rc${p.note?' f':''}">${inner}</div>`}</li>`};
 $('g-re').innerHTML=D.re.map(rc).join('');$('g-aff').innerHTML=D.aff.map(rc).join('');
 $('n-re').textContent=D.re.length;$('n-aff').textContent=D.aff.length;
